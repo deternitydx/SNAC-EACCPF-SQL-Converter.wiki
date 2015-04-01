@@ -46,18 +46,27 @@ select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
    1. we need to show the user the original record A (original fields) and the most current version of each field
    2. ditto original B and current version of each field
    3. each field one checkbox: keep
-4. splitting a single field involves select, choose, and a resulting highlight. We allow multi-select, multi-choose, and accumulate select/choose sections.
+4. Some web UI is created for splitting, including field subsplit. The UI details by prototyping.
+   1. splitting a single field involves select, choose, and a resulting highlight. 
+   2. We allow multi-select, multi-choose, and accumulate select/choose sections.
 5. Nth phase shows original N plus the current, probably with gray-highlight for previous records. All fields/text are selectable since content is often in several records. 
-6. In the database, we assign
+6. In the database, we create a new cpf record for each split record, and invalidate the merged record.
+7. what happens in table merge_history when a merge is split?
 
 
 ## Schema changes to support merge and split
 
 1. add "valid" field to table cpf
    1. change valid to 0/false when the cpf record is merged
-2. add table merge_history 
+2. add table merge_history, all result in multiple records being created
+   1. Merge: from=old (singleton) and to=new (merged)
+   2. Split from merge: from=old (merged) and to=new (singleton)
+   3. Split (original singleton): from=old and to=new (multiple singletons)
+3. When splitting merge, need an additional record to link new split with its parent (pre-merge) record. Only 1 generation back.
+   1. Does this lineage record need a special field in table split_merge_history? (No.)
 
-create table merge_history (
-    old_id int, -- fk to original cpf.id
-    new_id int  -- fk to new (current) cpf.id
-)
+create table split_merge_history (
+    from_id int, -- fk cpf.id
+    to_id int,  -- fk cpf.id
+    date timestamp,
+);
