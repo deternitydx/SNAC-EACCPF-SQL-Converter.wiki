@@ -65,8 +65,10 @@ select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
 3. When splitting merge, need an additional record to link new split with its parent (pre-merge) record. Only 1 generation back.
    1. Does this lineage record need a special field in table split_merge_history? (No.)
 
+```
 create table split_merge_history (
     from_id int, -- fk cpf.id
     to_id int,  -- fk cpf.id
     date timestamp,
 );
+```
