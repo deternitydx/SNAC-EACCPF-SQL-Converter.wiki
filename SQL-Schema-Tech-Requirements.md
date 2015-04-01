@@ -21,8 +21,6 @@ create table version_history (
     date timestamp, -- now()
 )
 
-
-
 create table foo_internal (
        id int primary key default nextval('unique_id_seq'),,
        cpf_id int, -- fk to cpf.id
@@ -37,3 +35,29 @@ create view foo select * from foo_internal where current;
 -- Use the foo view, not table foo_internal
 select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
 ```
+
+
+## Splitting of merged records
+
+1. split may result in N new records
+2. each field (especially biogHist) might be split, but only via select/cut/copy/paste. Editing of content is not supported.
+   1. Edit during split is a later (if ever) feature.
+3. In a 2 way split, where originals are A and B, 
+   1. we need to show the user the original record A (original fields) and the most current version of each field
+   2. ditto original B and current version of each field
+   3. each field one checkbox: keep
+4. splitting a single field involves select, choose, and a resulting highlight. We allow multi-select, multi-choose, and accumulate select/choose sections.
+5. Nth phase shows original N plus the current, probably with gray-highlight for previous records. All fields/text are selectable since content is often in several records. 
+6. In the database, we assign
+
+
+## Schema changes to support merge and split
+
+1. add "valid" field to table cpf
+   1. change valid to 0/false when the cpf record is merged
+2. add table merge_history 
+
+create table merge_history (
+    old_id int, -- fk to original cpf.id
+    new_id int  -- fk to new (current) cpf.id
+)
