@@ -21,6 +21,8 @@ create table version_history (
     date timestamp, -- now()
 )
 
+
+
 create table foo_internal (
        id int primary key default nextval('unique_id_seq'),,
        cpf_id int, -- fk to cpf.id
