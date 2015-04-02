@@ -14,7 +14,7 @@
 4. table version_history has all version info for all users for all tables
    1. version_history has its own sequence because it is a special table
 
-```
+```PLpgSQL
 create table version_history (
     id int primary key default nextval('version_history_seq'),
     user int, -- fk to user.id
@@ -69,7 +69,7 @@ In commit 533fc082fb3c68f7c2bf8edbbace2571c8f963bc, I've chosen the first versio
 3. When splitting merge, need an additional record to link new split with its parent (pre-merge) record. Only 1 generation back.
    1. Does this lineage record need a special field in table split_merge_history? (No.)
 
-```
+```PLpgSQL
 create table split_merge_history (
     from_id int, -- fk cpf.id
     to_id int,  -- fk cpf.id
