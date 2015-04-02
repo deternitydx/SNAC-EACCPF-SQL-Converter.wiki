@@ -30,10 +30,27 @@ create table foo_internal (
        );
 
 -- Optional view to simplify queries by not requiring every where clause to use version=max(version)
-create view foo select * from foo_internal where current;
+create view foo as select * from foo_internal where current;
 
--- Use the foo view, not table foo_internal
-select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
+create view foo as select * from foo_internal where valid = true;
+
+-- a view foo_current that is the most current record
+create view foo_current as select * from foo_internal where version=max(version);
+
+select * from foo_current where id=1234;
+
+```
+
+Having renamed all the tables to table_internal and created one or more views, any use of the table_internal name tends to make the code un-portable. We need to make sure the views perform as well as the longer, explicit queries.
+
+```
+-- Yikes, using foo_internal means this query breaks if the internal tables have a schema or name
+-- change.
+select * from foo_internal where id=1234 and version=max(version);
+
+-- Normally, we would use the foo view, not table foo_internal
+select * cpf_current as cpf,foo_current as foo where cpf.id=foo.cpf_id;
+
 ```
 
 *Caveat* The actual implementation needed to change the setup of `foo_internal`, since in some cases multiple entries could be for the same `cpf_id` (ie name entries, date entries, sources, documents, etc).  So, there are two options: 
