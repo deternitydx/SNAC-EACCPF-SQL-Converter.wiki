@@ -7,7 +7,7 @@
     2. always insert and insert into version_history
     3. ideally, we don't need to remember to update existing "current" record (trigger?)
 2. each table contains `cpf_id` foreign key
-3. Current record is where version=max(version) or current<>0
+3. Current record is where `version=max(version)` or `current<>0`
     1. use trigger as necessary to avoid lots of update on insert
     2. use a view as necessary
     3. maybe simply use where clause and brute force the first implementation
@@ -56,7 +56,7 @@ select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
 
 ## Schema changes to support merge and split
 
-1. add "valid" field to table cpf
+1. add `valid` field to table cpf
    1. change valid to 0/false when the cpf record is merged
 2. add table merge_history, all result in multiple records being created
    1. Merge: from=old (singleton) and to=new (merged)
