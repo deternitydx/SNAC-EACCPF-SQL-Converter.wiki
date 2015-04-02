@@ -39,7 +39,7 @@ select * cpf,foo where cpf.id=foo.cpf_id and foo.version=max(foo.version);
 *Caveat* The actual implementation needed to change the setup of `foo_internal`, since in some cases multiple entries could be for the same `cpf_id` (ie name entries, date entries, sources, documents, etc).  So, there are two options: 
     * `(id, version)` primary key in each table, where we get the latest version for each id and join on `cpf_id` for the latest entries for that cpf, or
     * `(cpf_id, version)` foreign key, where a join must also match the current version of the cpf record to get the latest entries for that cpf (note independence on this table's `id` field.
-In commit 533fc08, I've chosen the first version of this scheme.
+In commit 533fc082fb, I've chosen the first version of this scheme.
 
 ## Splitting of merged records
 
