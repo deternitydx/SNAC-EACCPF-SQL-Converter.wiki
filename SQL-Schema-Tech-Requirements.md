@@ -43,7 +43,7 @@ select * from foo_current where id=1234;
 
 Having renamed all the tables to table_internal and created one or more views, any use of the table_internal name tends to make the code un-portable. We need to make sure the views perform as well as the longer, explicit queries.
 
-```
+```PLpgSQL
 -- Yikes, using foo_internal means this query breaks if the internal tables have a schema or name
 -- change.
 select * from foo_internal where id=1234 and version=max(version);
