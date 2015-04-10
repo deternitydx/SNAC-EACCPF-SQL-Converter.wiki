@@ -26,9 +26,11 @@ Python cons:
 
 - unstable, even small version changes usually break applications, must have several minor/major copies installed and each application needs to know what version it runs under. Even the Python modules are duplicated for each version of Python:
 
+`
 py26-cython-0.19.2   C-Extensions for Python
 py27-cython-0.19.2   C-Extensions for Python
 py32-cython-0.19.2   C-Extensions for Python
+`
 
 - no syntax checker, but there is a pylint
 
@@ -52,9 +54,10 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - whitespace not allowed, or simply not Pythonic style? From py-lint:
 
- C: 44, 0: No space allowed before bracket
+`
+C: 44, 0: No space allowed before bracket
     read_state_data('states_v2.dat', ['order', 'edge', 'choice', 'test', 'func', 'next'] )
-
+`
 
 
 Perl pros:
