@@ -50,9 +50,9 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - whitespace is significant (yes, Pythonistas consider it a feature, but 
 
-a) in every other instance significant whitespace leads to bugs 
+-- in every other instance significant whitespace leads to bugs 
 
-b) the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
+-- the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
 start to wish for curly brackets.
 
 - smaller number of modules than in CPAN
