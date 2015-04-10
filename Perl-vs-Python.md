@@ -16,11 +16,12 @@ Python pros:
 
 - good library of modules
 
-- pylint
+- py-lint lint checking helps analyze common issues with code
 
 - works with Apache httpd native (via shebang)
 
-- used by smart programmers
+- used by smart programmers, hipster approved
+
 
 Python cons:
 
@@ -38,7 +39,8 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - no syntax checker, but there is  py-lint
 
-- lack of syntax for some common idioms
+- lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
+  while ($foo = funct()) <code block>
 
 - lack of string interpolation
 
@@ -46,7 +48,12 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - lack of syntactic sugar for hashes
 
-- whitespace is significant
+- whitespace is significant (yes, Pythonistas consider it a feature, but 
+
+a) in every other instance significant whitespace leads to bugs 
+
+b) the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
+start to wish for curly brackets.
 
 - smaller number of modules than in CPAN
 
@@ -66,14 +73,14 @@ Perl pros:
 
 - syntactic sugar and DWIM make everyday tasks pleasant, code is expressive but not verbose.
 
+- huge library (149,563 modules) in CPAN
+
 - string interpolation, which is lacking in all (nearly?) all other languages. This feature is a direct result
   of Perl's use of sigils on variable names (and optionally on functions).
 
 - the best regex syntax
 
 - foreach loop iterator change in place
-
-- huge library (149,563 modules) in CPAN
 
 - stable, updates to perl won't break applications, active development fixes bugs and even adds the occasional new feature
 
@@ -86,7 +93,7 @@ Perl pros:
 
 - excellent database modules in DBI and DBD
 
-- lexical scoping (and dynamic scoping, apparently)
+- lexical scoping (and dynamic scoping, apparently), allows local declaractions for side-effect free code
 
 - perl -cw syntax checking, as well as Perl::Critic,  B::Lint, and several others (once again CPAN saves the day with a huge number of modules)
 
