@@ -2,11 +2,12 @@ A comparison of Perl 5 and Python 2,3.
 
 The fundamental conclusion (still being debated) is that Perl5 wins based on stability, size of CPAN, and
 useful everyday programming features. Python loses due to application-breaking changes in even minor version
-changes, fewer modules, and lack of language (syntax especially) features to support common idioms.
+updates, has fewer modules, and lacks language features (syntactic sugar especially) to support common idioms.
 
-Perl6 is a wildcard in this comparison. If Perl6 ships in 2015 (when?) it appears that it will exceed Python
-in terms of language features, and it will have the CPAN advantage as well, and most of the original features
-of Perl5.
+Perl6 is a wildcard in this comparison. If Perl6 ships in 2015 as scheduled (when exactly? December?) it
+appears that it will exceed Python in terms of language features, and it will have the CPAN advantage as
+well. It also retains the good features of the original Perl 5.
+
 
 Python pros:
 
@@ -48,7 +49,7 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - lack of syntactic sugar for hashes
 
-- whitespace is significant (yes, Pythonistas consider it a feature, but 
+- whitespace is significant; yes, Pythonistas consider it a feature, but:
 
  - anywhere except Python source code, significant whitespace leads to bugs (Rhetorically: why doesn't it lead to bugs in Python?)
 
@@ -57,7 +58,8 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - smaller number of modules than in CPAN
 
-- functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and like ancient history of C.
+- functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and
+  like ancient history of C.
 
 - utf support seems awkward
 
@@ -67,6 +69,7 @@ py32-cython-0.19.2   C-Extensions for Python
 C: 44, 0: No space allowed before bracket
     read_state_data('states_v2.dat', ['order', 'edge', 'choice', 'test', 'func', 'next'] )
 ```
+
 
 
 Perl pros:
@@ -95,7 +98,8 @@ Perl pros:
 
 - lexical scoping (and dynamic scoping, apparently), allows local declaractions for side-effect free code
 
-- perl -cw syntax checking, as well as Perl::Critic,  B::Lint, and several others (once again CPAN saves the day with a huge number of modules)
+- perl -cw syntax checking, as well as Perl::Critic, B::Lint, and several others (once again CPAN saves the
+  day with a huge number of modules)
 
 - Moose is a postmodern object system for Perl 5 that takes the tedium out of writing object-oriented Perl. It
   borrows all the best features from Perl 6, CLOS (Lisp), Smalltalk, Java, BETA, OCaml, Ruby and more, while
