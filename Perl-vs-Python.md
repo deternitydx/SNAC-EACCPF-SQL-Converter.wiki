@@ -24,7 +24,9 @@ Python pros:
 
 Python cons:
 
-- unstable, even small version changes usually break applications, must have several minor/major copies installed and each application needs to know what version it runs under. Even the Python modules are duplicated for each version of Python:
+- unstable, even small version changes often break applications, must have several minor/major copies of
+  Python (and the library modules) installed and each application needs to know what version it runs
+  under. Even the Python modules are duplicated for each version of Python:
 
 ```
 py26-cython-0.19.2   C-Extensions for Python
@@ -32,9 +34,9 @@ py27-cython-0.19.2   C-Extensions for Python
 py32-cython-0.19.2   C-Extensions for Python
 ```
 
-- no syntax checker, but there is a pylint
-
 - due to unstable aspects, security patches to Python are likely to break the applications
+
+- no syntax checker, but there is  py-lint
 
 - lack of syntax for some common idioms
 
@@ -48,7 +50,7 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - smaller number of modules than in CPAN
 
-- functions have to be defined in the file above their call (or presumably pre-defined) which is awkward and like ancient history of C.
+- functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and like ancient history of C.
 
 - utf support seems awkward
 
@@ -62,20 +64,53 @@ C: 44, 0: No space allowed before bracket
 
 Perl pros:
 
-- syntactic sugar and DWIM make everyday tasks pleasant, code is expressive but still terse.
+- syntactic sugar and DWIM make everyday tasks pleasant, code is expressive but not verbose.
 
-- huge library (145,000 modules) in CPAN
+- string interpolation, which is lacking in all (nearly?) all other languages. This feature is a direct result
+  of Perl's use of sigils on variable names (and optionally on functions).
 
-- stable, updates to perl won't break applications
+- the best regex syntax
+
+- foreach loop iterator change in place
+
+- huge library (149,563 modules) in CPAN
+
+- stable, updates to perl won't break applications, active development fixes bugs and even adds the occasional new feature
 
 - runs under Apache httpd native, via shebang
 
-- available mod_perl for improved performance with Apache httpd (not that we will ever need this).
+- available Apache mod_perl for improved performance with Apache httpd (not that we will ever need this).
 
-- good CGI support, and CGI scripts also run unchanged at the command line and don't break pipes or other shell features
+- good CGI support, and CGI scripts also run unchanged at the command line, and don't break pipes or other
+  shell features. This is very useful for debugging CGI.
 
 - excellent database modules in DBI and DBD
 
-- lexical scoping
+- lexical scoping (and dynamic scoping, apparently)
 
 - perl -cw syntax checking, as well as Perl::Critic,  B::Lint, and several others (once again CPAN saves the day with a huge number of modules)
+
+- Moose is a postmodern object system for Perl 5 that takes the tedium out of writing object-oriented Perl. It
+  borrows all the best features from Perl 6, CLOS (Lisp), Smalltalk, Java, BETA, OCaml, Ruby and more, while
+  still keeping true to its Perl 5 roots. Moose is 100% production ready and in heavy use in a number of
+  systems and growing every day. Get Moose from CPAN. Also see: http://moose.iinteractive.com/en/
+
+
+
+
+Perl cons:
+
+- arguably a clumsy OOP implementation (overcome by Moose?)
+
+- lots of bad things programmers can do, but should avoid
+
+- hipsters view perl 5 as something only old folks do; a dinosaur
+
+- subroutine parameter passing only via a flat list is awkward (of course the list can include references, and due to
+  Perl dwim, a hash is a list which allows for named parameters). Pass by reference avoids the list flattening issues.
+  
+- subroutine returns are also a flat list, the same issues/constraints/features apply as with subroutine parameters.
+
+- references can be awkward, and often the simplist solution is to look up a common idiom.
+
+- um...
