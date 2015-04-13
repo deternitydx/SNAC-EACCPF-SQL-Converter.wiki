@@ -8,6 +8,7 @@ Perl6 is a wildcard in this comparison. If Perl6 ships in 2015 as scheduled (whe
 appears that it will exceed Python in terms of language features, and it will have the CPAN advantage as
 well. It also retains the good features of the original Perl 5.
 
+## Python
 
 Python pros:
 
@@ -26,6 +27,39 @@ Python pros:
 
 Python cons:
 
+- no syntax checker, but there is  py-lint
+
+- lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
+  while ($foo = funct()) <code block> **Are you sure?**
+
+- lack of string interpolation
+
+- lack of syntactic sugar for regular expressions
+
+- lack of syntactic sugar for hashes **Python handles dicts/arrays very nicely**
+
+- whitespace is significant; yes, Pythonistas consider it a feature, but:
+
+ - anywhere except Python source code, significant whitespace leads to bugs (Rhetorically: why doesn't it lead to bugs in Python?)
+
+ - the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
+   start to wish for curly brackets.
+ - whitespace not allowed, or simply not Pythonic style? From py-lint: **I believe this is py-lint enforcing a particular coding style, as this is valid python**
+```
+C: 44, 0: No space allowed before bracket
+    read_state_data('states_v2.dat', ['order', 'edge', 'choice', 'test', 'func', 'next'] )
+```
+
+- smaller number of modules than in CPAN
+
+- functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and
+  like ancient history of C.
+
+
+The following cons disappear if using only Python 3
+
+- utf support seems awkward
+
 - unstable, even small version changes often break applications, must have several minor/major copies of
   Python (and the library modules) installed and each application needs to know what version it runs
   under. Even the Python modules are duplicated for each version of Python:
@@ -38,39 +72,8 @@ py32-cython-0.19.2   C-Extensions for Python
 
 - due to unstable aspects, security patches to Python are likely to break the applications
 
-- no syntax checker, but there is  py-lint
 
-- lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
-  while ($foo = funct()) <code block>
-
-- lack of string interpolation
-
-- lack of syntactic sugar for regular expressions
-
-- lack of syntactic sugar for hashes
-
-- whitespace is significant; yes, Pythonistas consider it a feature, but:
-
- - anywhere except Python source code, significant whitespace leads to bugs (Rhetorically: why doesn't it lead to bugs in Python?)
-
- - the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
-   start to wish for curly brackets.
-
-- smaller number of modules than in CPAN
-
-- functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and
-  like ancient history of C.
-
-- utf support seems awkward
-
-- whitespace not allowed, or simply not Pythonic style? From py-lint:
-
-```
-C: 44, 0: No space allowed before bracket
-    read_state_data('states_v2.dat', ['order', 'edge', 'choice', 'test', 'func', 'next'] )
-```
-
-
+## Perl
 
 Perl pros:
 
