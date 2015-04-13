@@ -1,6 +1,6 @@
-A comparison of Perl 5 and Python 2,3.
+A comparison of Perl 5 and Python 3.
 
-The fundamental conclusion (still being debated) is that Perl5 wins based on stability, size of CPAN, and
+Tom's fundamental conclusion (still being debated) is that Perl5 wins based on stability, size of CPAN, and
 useful everyday programming features. Python loses due to application-breaking changes in even minor version
 updates, has fewer modules, and lacks language features (syntactic sugar especially) to support common idioms.
 
@@ -8,21 +8,17 @@ Perl6 is a wildcard in this comparison. If Perl6 ships in 2015 as scheduled (whe
 appears that it will exceed Python in terms of language features, and it will have the CPAN advantage as
 well. It also retains the good features of the original Perl 5.
 
-## Python
+## Python 3
 
 Python pros:
 
 - many powerful language features
-
 - arguably more modern than perl 5
-
 - good library of modules
-
 - py-lint lint checking helps analyze common issues with code
-
 - works with Apache httpd native (via shebang)
-
 - used by smart programmers, hipster approved
+- out-of-the box utf8 support
 
 
 Python cons:
@@ -53,27 +49,13 @@ C: 44, 0: No space allowed before bracket
 - smaller number of modules than in CPAN
 
 - functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and
-  like ancient history of C.
+  like ancient history of C. **Do you count included in the file, but defined elsewhere, such as PHP, C++, and Java?**
+
+Misconceptions of Python
+- Python 3 broke compatibility with Python 2, for obvious reasons (there were serious issues in Python 2).  They have been rectified in Python 3, and new minor versions include new features that do not break old ones.
 
 
-The following cons disappear if using only Python 3
-
-- utf support seems awkward
-
-- unstable, even small version changes often break applications, must have several minor/major copies of
-  Python (and the library modules) installed and each application needs to know what version it runs
-  under. Even the Python modules are duplicated for each version of Python:
-
-```
-py26-cython-0.19.2   C-Extensions for Python
-py27-cython-0.19.2   C-Extensions for Python
-py32-cython-0.19.2   C-Extensions for Python
-```
-
-- due to unstable aspects, security patches to Python are likely to break the applications
-
-
-## Perl
+## Perl 5
 
 Perl pros:
 
