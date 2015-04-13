@@ -2,7 +2,7 @@ A comparison of Perl 5 and Python 3.
 
 Tom's fundamental conclusion (still being debated) is that Perl5 wins based on stability, size of CPAN, and
 useful everyday programming features. Python loses due to application-breaking changes in even minor version
-updates, has fewer modules, and lacks language features (syntactic sugar especially) to support common idioms.
+updates **(needs citation, since research shows only the major version has caused breaking changes)**, has fewer modules, and lacks language features (syntactic sugar especially) to support common idioms.
 
 Perl6 is a wildcard in this comparison. If Perl6 ships in 2015 as scheduled (when exactly? December?) it
 appears that it will exceed Python in terms of language features, and it will have the CPAN advantage as
@@ -26,11 +26,11 @@ Python cons:
 - no syntax checker, but there is  py-lint
 
 - lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
-  while ($foo = funct()) <code block> **Are you sure?**
+  `while ($foo = funct()) <code block>` **Are you sure?**
 
-- lack of string interpolation
+- lack of string interpolation **Python has this, [doc](https://docs.python.org/3/library/string.html#format-string-syntax)**
 
-- lack of syntactic sugar for regular expressions
+- lack of syntactic sugar for regular expressions, [Python's regex](https://docs.python.org/3/howto/regex.html)
 
 - lack of syntactic sugar for hashes **Python handles dicts/arrays very nicely**
 
