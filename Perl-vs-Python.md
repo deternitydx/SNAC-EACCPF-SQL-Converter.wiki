@@ -21,6 +21,31 @@ Python pros:
 - out-of-the box utf8 support
 - native tuple data type (need example, if Perl has this, probably requires a module)
 
+- printf() is trivially defined (related to string interpolation and .format() discussion below)
+
+```
+#!/usr/bin/python
+import os
+import re
+import sys
+def printf(format, *args):
+    sys.stdout.write(format % args)
+
+if __name__ == '__main__':
+    var = 1234
+    hash = {'foo' : 5678}
+    print "var:" , var, '\n'
+    print "hash:", hash['foo'], "\n"
+    printf("var: %4.4s hash: %10.1s\n", var, hash['foo'])
+
+> ./printf.py                        
+var: 1234 
+
+hash: 5678 
+
+var: 1234 hash:          5
+```
+
 
 Python cons:
 
@@ -52,11 +77,33 @@ if __name__ == '__main__':
                 ^
 SyntaxError: invalid syntax
 ```
-
+- see printf() in the pros section above
 
 - lack of string interpolation **Python has this, [doc](https://docs.python.org/3/library/string.html#format-string-syntax)**
 
+**Tom: strings are not interpolated. Some alternative must be used. See the Perl (one-liner) interpolation below.** 
+
+```
+#!/usr/bin/python
+import os
+import re
+if __name__ == '__main__':
+    var = 1234
+    hash = {'foo' : 5678}
+    print "var:" , var, '\n'
+    print "hash:", hash['foo'], "\n"
+    print "non-interpolated var: var hash: hash['foo']\n"
+
+> ./interpolation_demo.py
+var: 1234 
+
+hash: 5678 
+
+non-interpolated var: var hash: hash['foo']
+```
+
 **Tom: Format functions are not string interpolation. Perl does this: "value of var: $var\nvalue of hash: $hash{foo}\nDone.\n"**
+
 
 ```
 > perl -e ' $var=1234; $hash{foo}=5678; print "value of var: $var\nvalue of hash: $hash{foo}\nDone.\n";'
@@ -86,24 +133,58 @@ Traceback (most recent call last):
 TypeError: cannot concatenate 'str' and 'int' objects
 ```
 
-The answer is to use format(): http://stackoverflow.com/questions/11559062/concatenating-string-and-integer-in-python
+The answer is to use comma to concatenate, or format(): http://stackoverflow.com/questions/11559062/concatenating-string-and-integer-in-python
+
+
 
 **Tom: This is a bug, not a feature. As the OP notes "Even Java does not need explicit casting to String to do
 this sort of concatenation. " I wouldn't call it a show stopper, but it is a extra typing to do something that
 happens all the time. Similar and perhaps more standard are printf() and sprintf() Must check if Python has
 printf/sprintf.**
 
+- lack of regular expression binding operator (=~) means that Python is limited to a functional use of regular
+  expressions which is awkward compared to Perl [Python's regex](https://docs.python.org/3/howto/regex.html)
 
-- lack of syntactic sugar for regular expressions, [Python's regex](https://docs.python.org/3/howto/regex.html)
+**Tom: Can Python do a regex substitution, consuming the string and matching one or more groups? I can't find group() as related to sub(), but only to match(). Substitution while consuming all or part of the original string is a common idiom, as seen below in a Perl example. I've been reading Python docs for 30 minutes and can't figure out how to do grouping with sub().**
+  
+```
+#!/usr/bin/perl
 
-- lack of syntactic sugar for dictionaries in that the key must be quoted. Perl is happy with $hash{key} and $hash{'key'} and only requires the quote when the key literal is ambiguous **Python handles dicts/arrays very nicely**
+$var = 'abcd';
+
+while($var =~ s/^(.)//g)
+{
+    print "trimmed off: $1\n";
+}
+
+  > ./regex.pl 
+trimmed off: a
+trimmed off: b
+trimmed off: c
+trimmed off: d
+```
+
+Or as a oneliner:
+
+```
+> perl -e '$var='abcd'; while($var =~ s/^(.)//g) { print "trimmed off: $1\n"; }'
+trimmed off: a
+trimmed off: b
+trimmed off: c
+trimmed off: d
+```
+
+- lack of syntactic sugar for dictionaries in that the key must be quoted.  **Robbie: Python handles dicts/arrays very nicely**
+
+**Tom: Perl is happy with $hash{key} and $hash{'key'} and only requires the quote when the key literal is ambiguous. All the non-Perl languages I know always require quotes around literal keys. Typing the perl sigil ($, @, %) is extra typing, but many programmers do more typing than that in variable nameing: str_var, int_var, etc. just to keep track of variable types which are obscure without the sigil.**
 
 - whitespace is significant; yes, Pythonistas consider it a feature, but:
 
  - anywhere except Python source code, significant whitespace leads to bugs (Rhetorically: why doesn't it lead to bugs in Python?)
 
- - the thousandth time you have to hit the tab key multiple times to get a new line properly indented you'll
-   start to wish for curly brackets.
+ - the thousandth time you have to hit the tab key multiple times to get a new line properly indented you
+   may start to wish for curly brackets. **Tom: must try Emacs indent-region which may partially overcome this.**
+   
  - whitespace not allowed, or simply not Pythonic style? From py-lint: **I believe this is py-lint enforcing a particular coding style, as this is valid python**
 ```
 C: 44, 0: No space allowed before bracket
@@ -115,8 +196,28 @@ C: 44, 0: No space allowed before bracket
 - functions have to be defined in the file above their call (or presumably pre-declared) which is awkward and
   like ancient history of C. **Do you count included in the file, but defined elsewhere, such as PHP, C++, and Java?**
 
+- Python oneliners are somewhat more verbose than Perl. 
+
+- RHEL doesn't have Python 3 in the standard package (yum) repository.
+
+http://stackoverflow.com/questions/8087184/installing-python3-on-rhel
+
+```
+sudo yum install http://dl.iuscommunity.org/pub/ius/stable/CentOS/6/x86_64/ius-release-1.0-11.ius.centos6.noarch.rpm
+sudo yum search python3
+
+# List all into a file instead of searching, allows less and grep later:
+sudo yum list all > yum_list.txt
+
+sudo yum install python33
+```
+
+
 Misconceptions of Python
+
 - Python 3 broke compatibility with Python 2, for obvious reasons (there were serious issues in Python 2).  They have been rectified in Python 3, and new minor versions include new features that do not break old ones.
+
+**Tom: Ok. So v2 broke with minor versions, which explains why there are 3 or 4 sub-versions of v2 by default with MacOS.**
 
 
 ## Perl 5
@@ -124,6 +225,33 @@ Misconceptions of Python
 Perl pros:
 
 - syntactic sugar and DWIM make everyday tasks pleasant, code is expressive but not verbose.
+
+```
+# regex binding operator
+$var = "The quick brown";
+if ($var =~ m/quick/)
+{
+    print "found quick\n";
+}
+
+# literal hash keys optional quoting
+my %hash;
+$hash{literal} = 1;
+$hash{bar} = 2;
+$hash{'literal with space needs quoting'} = 3;
+
+# variable casting implicit (and an example of string interpolation)
+
+# $var is a number, but when tested against a regex, Perl simply casts to a string because that is clearly
+# what the programmer wanted.
+
+$var = 1234;
+if ($var =~ m/(23)/)
+{
+    print "matched string \"$1\" in number: $var\n";
+}
+
+```
 
 - huge library (149,563 modules) in CPAN
 
