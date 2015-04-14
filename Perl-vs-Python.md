@@ -89,10 +89,9 @@ TypeError: cannot concatenate 'str' and 'int' objects
 The answer is to use format(): http://stackoverflow.com/questions/11559062/concatenating-string-and-integer-in-python
 
 **Tom: This is a bug, not a feature. As the OP notes "Even Java does not need explicit casting to String to do
-this sort of concatenation. "
-
-I wouldn't call it a show stopper, but it is a extra typing to do something that happens all the time. Maybe
-printf() and sprintf()?**
+this sort of concatenation. " I wouldn't call it a show stopper, but it is a extra typing to do something that
+happens all the time. Similar and perhaps more standard are printf() and sprintf() Must check if Python has
+printf/sprintf.**
 
 
 - lack of syntactic sugar for regular expressions, [Python's regex](https://docs.python.org/3/howto/regex.html)
