@@ -49,6 +49,8 @@ var: 1234 hash:          5
 
 Python cons:
 
+- no increment via ++ use += instead. http://stackoverflow.com/questions/2632677/python-integer-incrementing-with
+
 - no syntax checker, but there is  py-lint
 
 - lack of syntax for some common idioms. Assignment success test in while() is not valid syntax:
