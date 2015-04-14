@@ -19,6 +19,7 @@ Python pros:
 - works with Apache httpd native (via shebang)
 - used by smart programmers, hipster approved
 - out-of-the box utf8 support
+- native tuple data type (need example, if Perl has this, probably requires a module)
 
 
 Python cons:
@@ -27,12 +28,79 @@ Python cons:
 
 - lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
   `while ($foo = funct()) <code block>` **Are you sure?**
+  
+  Tom: what is wrong with the syntax? Checking the implicit boolean value of an assignment is common in some
+  languages, I think.
+
+```
+#!/usr/bin/python
+import os
+import re
+def read_state_data(file, cols = []):
+    print 'file: ', file
+    fp = open(file, "r")
+    while (temp=fp.readline()):
+        print 't: ', temp
+
+if __name__ == '__main__':
+    print 'Running'
+    read_state_data('states_v2.dat', ['order', 'edge', 'choice', 'test', 'func', 'next'] )
+
+> ./while_demo.py 
+  File "./while_demo.py", line 18
+    while (temp = fp.readline()):
+                ^
+SyntaxError: invalid syntax
+```
+
 
 - lack of string interpolation **Python has this, [doc](https://docs.python.org/3/library/string.html#format-string-syntax)**
 
+**Tom: Format functions are not string interpolation. Perl does this: "value of var: $var\nvalue of hash: $hash{foo}\nDone.\n"**
+
+```
+> perl -e ' $var=1234; $hash{foo}=5678; print "value of var: $var\nvalue of hash: $hash{foo}\nDone.\n";'
+value of var: 1234
+value of hash: 5678
+Done.
+```
+
+**Tom: Python apparently can't do-what-i-mean (dwim) and type cast ints to strings in order to print them? That's
+ugly. Surely there is a Pythonic idiom to get around this.**
+
+```
+#!/usr/bin/python
+import os
+import re
+if __name__ == '__main__':
+    var = 1234
+    hash = [5678]
+    print "var:" + var + '\n'
+    print "hash:" + hash['foo'] + "\n"
+    print "interpolated var: var hash: hash['foo']\n"
+
+> ./interpolation_demo.py
+Traceback (most recent call last):
+  File "./interpolation_demo.py", line 7, in <module>
+    print "var:" + var + '\n'
+TypeError: cannot concatenate 'str' and 'int' objects
+```
+
+The answer is to use format(): http://stackoverflow.com/questions/11559062/concatenating-string-and-integer-in-python
+
+**
+Tom: This is a bug, not a feature. As the OP notes "Even Java does not need explicit casting to String to do
+this sort of concatenation. "
+
+I wouldn't call it a show stopper, but it is a extra typing to do something that happens all the time. Maybe
+printf() and sprintf()?
+
+**
+
+
 - lack of syntactic sugar for regular expressions, [Python's regex](https://docs.python.org/3/howto/regex.html)
 
-- lack of syntactic sugar for hashes **Python handles dicts/arrays very nicely**
+- lack of syntactic sugar for dictionaries in that the key must be quoted. Perl is happy with $hash{key} and $hash{'key'} and only requires the quote when the key literal is ambiguous **Python handles dicts/arrays very nicely**
 
 - whitespace is significant; yes, Pythonistas consider it a feature, but:
 
