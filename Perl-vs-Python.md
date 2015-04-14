@@ -26,11 +26,11 @@ Python cons:
 
 - no syntax checker, but there is  py-lint
 
-- lack of syntax for some common idioms. Assignment success is not tested in while(); this infinite loops:
+- lack of syntax for some common idioms. Assignment success test in while() is not valid syntax:
   `while ($foo = funct()) <code block>` **Are you sure?**
   
-  Tom: what is wrong with the syntax? Checking the implicit boolean value of an assignment is common in some
-  languages, I think.
+  ** Tom: what is wrong with the syntax below? Checking the implicit boolean value of an assignment is common in some
+  languages, I think. Perl does it and I thought PHP, and others? **
 
 ```
 #!/usr/bin/python
@@ -88,14 +88,11 @@ TypeError: cannot concatenate 'str' and 'int' objects
 
 The answer is to use format(): http://stackoverflow.com/questions/11559062/concatenating-string-and-integer-in-python
 
-**
-Tom: This is a bug, not a feature. As the OP notes "Even Java does not need explicit casting to String to do
+**Tom: This is a bug, not a feature. As the OP notes "Even Java does not need explicit casting to String to do
 this sort of concatenation. "
 
 I wouldn't call it a show stopper, but it is a extra typing to do something that happens all the time. Maybe
-printf() and sprintf()?
-
-**
+printf() and sprintf()?**
 
 
 - lack of syntactic sugar for regular expressions, [Python's regex](https://docs.python.org/3/howto/regex.html)
